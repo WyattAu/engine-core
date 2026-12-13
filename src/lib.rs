@@ -21,3 +21,16 @@ pub use buffer::{BufferPool, DEFAULT_BUF_SIZE, DEFAULT_POOL_SIZE};
 pub use engine::{Cqe, Engine, Poll};
 pub use iovec::IoVec;
 pub use token::{Op, Token};
+
+/// Descriptor type used by the engine contract.
+///
+/// Matches `std::os::fd::RawFd` wherever std exposes descriptors
+/// (Unix, WASI). Browser wasm has no descriptors, so it is an opaque
+/// integer handle there, which keeps the contract compiling.
+#[cfg(not(all(target_family = "wasm", target_os = "unknown")))]
+pub use std::os::fd::RawFd;
+
+/// Descriptor type used by the engine contract (opaque integer on
+/// browser wasm, where std has no descriptor module).
+#[cfg(all(target_family = "wasm", target_os = "unknown"))]
+pub type RawFd = i32;

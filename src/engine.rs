@@ -17,7 +17,7 @@
 
 use std::io;
 use std::net::SocketAddr;
-use std::os::fd::RawFd;
+use crate::RawFd;
 use std::time::Duration;
 
 use crate::token::Token;
