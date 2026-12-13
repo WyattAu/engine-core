@@ -1,0 +1,22 @@
+[package]
+name = "engine-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Estate IO engine contract: Engine trait, completion tokens, registered-buffer pool, IO vectors. Platform-neutral."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/WyattAu/engine-core"
+keywords = ["io", "engine", "async", "wasm"]
+categories = ["asynchronous", "network-programming"]
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+expect_used = "allow"
