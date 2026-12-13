@@ -15,9 +15,9 @@
 //!    after every connection; readiness polls are multishot and re-arm
 //!    themselves).
 
+use crate::RawFd;
 use std::io;
 use std::net::SocketAddr;
-use crate::RawFd;
 use std::time::Duration;
 
 use crate::token::Token;

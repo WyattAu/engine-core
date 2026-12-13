@@ -3,9 +3,13 @@
 
 /// A single IO vector for vectored operations.
 ///
-/// Construction is safe; the *engine* that dereferences it owns the
-/// safety contract (the memory must stay valid until the completion).
+/// `#[repr(C)]` with the same field order as `libc::iovec` (pointer,
+/// then length), so engines may pass a `Box<[IoVec]>` to the kernel
+/// after a size check instead of copying. Construction is safe; the
+/// *engine* that dereferences it owns the safety contract (the memory
+/// must stay valid until the completion).
 #[derive(Debug, Clone, Copy)]
+#[repr(C)]
 pub struct IoVec {
     ptr: *mut u8,
     len: usize,

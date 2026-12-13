@@ -1,5 +1,5 @@
 [package]
-name = "engine-core"
+name = "estate-engine-core"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.85"
@@ -8,6 +8,11 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/WyattAu/engine-core"
 keywords = ["io", "engine", "async", "wasm"]
 categories = ["asynchronous", "network-programming"]
+
+# The crates.io package name is estate-prefixed (engine-core is taken);
+# the library name stays engine_core for every import.
+[lib]
+name = "engine_core"
 
 [dependencies]
 

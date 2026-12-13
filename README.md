@@ -1,4 +1,4 @@
-# engine-core
+# estate-engine-core (lib `engine_core`)
 
 The estate's platform-neutral IO engine contract: the `Engine` trait,
 completion tokens (`Token`, `Op`), the registered-buffer pool

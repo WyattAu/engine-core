@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "engine-core"
+name = "estate-engine-core"
 version = "0.1.0"
