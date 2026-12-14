@@ -74,12 +74,18 @@ pub trait Engine {
     fn direct_files(&self) -> bool;
 
     /// The registered-files table size in direct mode (the connection
-    /// capacity ceiling); 0 in normal-fd mode.
-    fn file_table_size(&self) -> u32;
+    /// capacity ceiling); 0 in normal-fd mode. Defaults to `0`.
+    fn file_table_size(&self) -> u32 {
+        0
+    }
 
     /// Whether the accept path allocates slots (the accept CQE's result
-    /// is the direct descriptor — register_conn is never called).
-    fn accept_allocates(&self) -> bool;
+    /// is the direct descriptor, so register_conn is never called).
+    /// Defaults to `false`: accepts deliver descriptors directly unless an
+    /// engine says otherwise (keeps the contract additive-friendly).
+    fn accept_allocates(&self) -> bool {
+        false
+    }
 
     /// Queues one registered-buffer read into pool `slot`. The completion
     /// yields bytes read; `0` means EOF.

@@ -1,6 +1,6 @@
 [package]
 name = "estate-engine-core"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.85"
 description = "Estate IO engine contract: Engine trait, completion tokens, registered-buffer pool, IO vectors. Platform-neutral."
