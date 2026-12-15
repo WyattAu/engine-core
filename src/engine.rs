@@ -250,7 +250,6 @@ pub trait Engine {
     /// # Errors
     /// The registration failure (the kernel < 5.19: ENOSYS; the bad table:
     /// EINVAL; the duplicate bgid: EBUSY).
-    fn udp_attach_ring(&mut self, ring: crate::udpring::UdpRing) -> io::Result<u16>;
 
     /// Binds a UDP socket, arms ONE multishot recvmsg with the attached
     /// ring's provided buffers, and returns the socket's fd. The datagrams
