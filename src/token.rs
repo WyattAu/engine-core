@@ -32,6 +32,11 @@ pub enum Op {
     Close = 5,
     /// Splice pump progress (zero-copy passthrough).
     Splice = 6,
+    /// A UDP datagram arrived on a socket whose multishot recvmsg is
+    /// armed with provided-buffer selection.
+    UdpRecv = 7,
+    /// A UDP sendmsg completed.
+    UdpSend = 8,
 }
 
 /// Uniquely identifies an in-flight engine operation.
@@ -90,6 +95,8 @@ impl Token {
             3 => Op::Write,
             4 => Op::Connect,
             5 => Op::Close,
+            7 => Op::UdpRecv,
+            8 => Op::UdpSend,
             _ => Op::Splice,
         }
     }
