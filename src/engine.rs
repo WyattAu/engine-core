@@ -243,6 +243,44 @@ pub trait Engine {
     /// Removes a descriptor's tracked state (before the caller closes it).
     fn remove(&mut self, fd: RawFd);
 
+    /// Attaches a UDP provided-buffer ring to this engine (the ring
+    /// registers with this engine's io_uring instance). Returns the ring's
+    /// buffer group id.
+    ///
+    /// # Errors
+    /// The registration failure (the kernel < 5.19: ENOSYS; the bad table:
+    /// EINVAL; the duplicate bgid: EBUSY).
+    fn udp_attach_ring(&mut self, ring: crate::udpring::UdpRing) -> io::Result<u16>;
+
+    /// Binds a UDP socket, arms ONE multishot recvmsg with the attached
+    /// ring's provided buffers, and returns the socket's fd. The datagrams
+    /// arrive as `Op::UdpRecv` CQEs: `result` encodes
+    /// `(buffer_id << 16) | byte_count`; the source address is parsed via
+    /// `RecvMsgOut` from the ring's buffer. The op stays armed while
+    /// `IORING_CQE_F_MORE` is set; the engine re-arms on its death.
+    ///
+    /// # Errors
+    /// The socket creation, the bind, or the arm failure.
+    fn udp_bind(&mut self, local: SocketAddr, token: Token) -> io::Result<RawFd>;
+
+    /// Sends one UDP datagram from a socket bound via [`Engine::udp_bind`].
+    /// `data` must stay valid until the CQE lands (the same ownership
+    /// contract as the vectored writes).
+    ///
+    /// # Errors
+    /// Submission failure (not `EAGAIN`).
+    fn udp_send_to(
+        &mut self,
+        token: Token,
+        fd: RawFd,
+        dest: &SocketAddr,
+        data: &[u8],
+    ) -> io::Result<Poll>;
+
+    /// Returns `count` consumed provided buffers to the ring (the tail
+    /// advance). Call once per poll batch after the datagrams are parsed.
+    fn udp_return_buffers(&mut self, count: u32);
+
     /// Drives the backend, filling `out` with completions. Blocks up to
     /// `timeout` (or indefinitely when `None`).
     ///
