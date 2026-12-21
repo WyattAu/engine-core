@@ -260,7 +260,14 @@ pub trait Engine {
     ///
     /// # Errors
     /// The socket creation, the bind, or the arm failure.
-    fn udp_bind(&mut self, local: SocketAddr, token: Token) -> io::Result<RawFd>;
+    /// Defaults to `Unsupported`: UDP is a Linux io_uring extension, and
+    /// the contract stays additive-friendly for other engines.
+    fn udp_bind(&mut self, _local: SocketAddr, _token: Token) -> io::Result<RawFd> {
+        Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "UDP is not supported by this engine",
+        ))
+    }
 
     /// Sends one UDP datagram from a socket bound via [`Engine::udp_bind`].
     /// `data` must stay valid until the CQE lands (the same ownership
@@ -270,15 +277,20 @@ pub trait Engine {
     /// Submission failure (not `EAGAIN`).
     fn udp_send_to(
         &mut self,
-        token: Token,
-        fd: RawFd,
-        dest: &SocketAddr,
-        data: &[u8],
-    ) -> io::Result<Poll>;
+        _token: Token,
+        _fd: RawFd,
+        _dest: &SocketAddr,
+        _data: &[u8],
+    ) -> io::Result<Poll> {
+        Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "UDP is not supported by this engine",
+        ))
+    }
 
     /// Returns `count` consumed provided buffers to the ring (the tail
     /// advance). Call once per poll batch after the datagrams are parsed.
-    fn udp_return_buffers(&mut self, count: u32);
+    fn udp_return_buffers(&mut self, _count: u32) {}
 
     /// Drives the backend, filling `out` with completions. Blocks up to
     /// `timeout` (or indefinitely when `None`).
